@@ -1,6 +1,28 @@
 [
   {
     "service": "zookeeper",
+    "version": "4.33.0",
+    "iso_timestamp": "2026-12-01T16:23:00Z",
+    "commits": [
+      {
+        "sha": "6d1c6831bb0fa509023bb255d8414bfbd2744562",
+        "iso_timestamp": "2026-12-01T16:17:14Z",
+        "summary": "Merge pull request #150 from Germanedge/feature/GE4-72684-pr-template",
+        "jira_refs": [
+          "GE4-72684"
+        ]
+      }
+    ],
+    "jira_issues": [
+      {
+        "key": "GE4-72684",
+        "title": "Create PR templates",
+        "description": "<p>Provide PR templates to standardize and reduce AI slop for PR creation.<br/>\nWe have different audience and QA gates for PR, which require different templates.\u00a0<br/>\nAs the collector we should use <a href=\"https://github.com/Germanedge/edgeone-service-template/\" class=\"external-link\" target=\"_blank\" rel=\"nofollow noopener\">https://github.com/Germanedge/edgeone-service-template/</a> </p>\n\n<p>\u00a0</p>"
+      }
+    ]
+  },
+  {
+    "service": "zookeeper",
     "version": "4.32.0",
     "iso_timestamp": "2026-11-27T20:52:00Z",
     "commits": [
