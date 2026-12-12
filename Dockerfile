@@ -22,9 +22,15 @@ RUN chown edgeone:edgeone /etc/default/cacerts
 RUN chown edgeone:edgeone /etc/ssl/certs/java/cacerts
 
 #Download Zookeeper
-RUN curl --fail https://archive.apache.org/dist/zookeeper/zookeeper-${ZOOKEEPER_VERSION}/apache-zookeeper-${ZOOKEEPER_VERSION}-bin.tar.gz -o /tmp/zookeeper.tar.gz \
+RUN --mount=type=secret,id=maven_artifactory_user,required=true \
+    --mount=type=secret,id=maven_artifactory_password,required=true \
+    curl --fail https://archive.apache.org/dist/zookeeper/zookeeper-${ZOOKEEPER_VERSION}/apache-zookeeper-${ZOOKEEPER_VERSION}-bin.tar.gz -o /tmp/zookeeper.tar.gz \
   && tar -xzf /tmp/zookeeper.tar.gz -C /opt \
   && mv /opt/apache-zookeeper-${ZOOKEEPER_VERSION}-bin /opt/zookeeper \
+  && cd /opt/zookeeper/lib \
+  && { [ -f jackson-databind-2.22.3.jar ] || { echo "expected jackson-databind-2.22.3.jar in /opt/zookeeper/lib, found: $(ls /opt/zookeeper/lib | tr '\n' ' ')" >&2; exit 1; }; } \
+  && rm -f jackson-databind-2.22.3.jar \
+  && curl --fail --show-error --silent --location --retry 3 -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" https://artifactory.new-solutions.com/artifactory/germanedge-maven/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar -o jackson-databind-2.22.4.jar \
   && rm -rf /tmp/zookeeper.tar.gz
 
 #Configure
