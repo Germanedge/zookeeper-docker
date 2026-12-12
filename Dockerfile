@@ -43,6 +43,15 @@ RUN --mount=type=secret,id=maven_artifactory_user,required=true \
        "https://artifactory.new-solutions.com/artifactory/germanedge-maven/io/prometheus/jmx/jmx_prometheus_javaagent/${JMX_EXPORTER_VERSION}/jmx_prometheus_javaagent-${JMX_EXPORTER_VERSION}.jar" \
        -o /opt/prometheus/jmx-exporter.jar
 
+RUN --mount=type=secret,id=maven_artifactory_user,required=true \
+    --mount=type=secret,id=maven_artifactory_password,required=true \
+    { ls /opt/zookeeper/lib/jackson-databind-*.jar >/dev/null 2>&1 || { echo "expected a jackson-databind jar in /opt/zookeeper/lib, found: $(ls /opt/zookeeper/lib | grep jackson)" >&2; exit 1; }; } \
+  && rm -f /opt/zookeeper/lib/jackson-databind-*.jar \
+  && curl --fail --show-error --silent --location --retry 3 \
+       -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" \
+       "https://artifactory.new-solutions.com/artifactory/germanedge-maven/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar" \
+       -o /opt/zookeeper/lib/jackson-databind-2.22.4.jar
+
 COPY --chown=edgeone:root prometheus_zk.yml /opt/prometheus/
 
 ENV SERVER_JVMFLAGS='-javaagent:/opt/prometheus/jmx-exporter.jar=7071:/opt/prometheus/prometheus_zk.yml'
