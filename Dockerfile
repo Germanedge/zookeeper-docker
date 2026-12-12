@@ -1,6 +1,6 @@
 FROM germanedge-docker.artifactory.new-solutions.com/edge-one/ge-ubuntu-generic:6.1.0
 
-ARG zookeper_version=3.8.6
+ARG zookeper_version=3.8.8
 
 ENV ZOOKEEPER_VERSION=$zookeper_version
 ENV PORT=2181
@@ -25,6 +25,7 @@ RUN chown edgeone:edgeone /etc/ssl/certs/java/cacerts
 RUN curl --fail https://archive.apache.org/dist/zookeeper/zookeeper-${ZOOKEEPER_VERSION}/apache-zookeeper-${ZOOKEEPER_VERSION}-bin.tar.gz -o /tmp/zookeeper.tar.gz \
   && tar -xzf /tmp/zookeeper.tar.gz -C /opt \
   && mv /opt/apache-zookeeper-${ZOOKEEPER_VERSION}-bin /opt/zookeeper \
+  && { [ -f /opt/zookeeper/lib/zookeeper-3.8.8.jar ] || { echo "expected /opt/zookeeper/lib/zookeeper-3.8.8.jar, found: $(ls /opt/zookeeper/lib | grep ^zookeeper-)" >&2; exit 1; }; } \
   && rm -rf /tmp/zookeeper.tar.gz
 
 #Configure
