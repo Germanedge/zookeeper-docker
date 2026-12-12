@@ -25,7 +25,8 @@ RUN chown edgeone:edgeone /etc/ssl/certs/java/cacerts
 RUN curl --fail https://archive.apache.org/dist/zookeeper/zookeeper-${ZOOKEEPER_VERSION}/apache-zookeeper-${ZOOKEEPER_VERSION}-bin.tar.gz -o /tmp/zookeeper.tar.gz \
   && tar -xzf /tmp/zookeeper.tar.gz -C /opt \
   && mv /opt/apache-zookeeper-${ZOOKEEPER_VERSION}-bin /opt/zookeeper \
-  && rm -rf /tmp/zookeeper.tar.gz
+  && rm -rf /tmp/zookeeper.tar.gz \
+  && { ls /opt/zookeeper/lib | grep -qE "^jackson-core-2\.22\.([3-9]|[1-9][0-9])\.jar$" || { echo "expected jackson-core >= 2.22.3 in /opt/zookeeper/lib, found: $(ls /opt/zookeeper/lib | grep jackson)" >&2; exit 1; }; }
 
 #Configure
 RUN mv /opt/zookeeper/conf/zoo_sample.cfg /opt/zookeeper/conf/zoo.cfg
