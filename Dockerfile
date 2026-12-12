@@ -49,6 +49,16 @@ RUN --mount=type=secret,id=maven_artifactory_user,required=true \
             curl --fail --show-error --silent --location --retry 3 \
               https://repo1.maven.org/maven2/org/xerial/snappy/snappy-java/1.1.10.10/snappy-java-1.1.10.10.jar \
               -o $L/snappy-java-1.1.10.10.jar; }; } \
+  && { [ -f $L/jline-3.30.14-jdk8.jar ] || { echo "expected $L/jline-3.30.14-jdk8.jar, found: $(ls $L | grep jline)" >&2; exit 1; }; } \
+  && rm $L/jline-3.30.14-jdk8.jar \
+  && { curl --fail --show-error --silent --location --retry 3 \
+         -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" \
+         https://artifactory.new-solutions.com/artifactory/germanedge-maven/org/jline/jline/3.30.17/jline-3.30.17-jdk8.jar \
+         -o $L/jline-3.30.17-jdk8.jar \
+       || { echo "Artifactory download of jline-3.30.17-jdk8.jar failed, falling back to Maven Central" >&2; \
+            curl --fail --show-error --silent --location --retry 3 \
+              https://repo1.maven.org/maven2/org/jline/jline/3.30.17/jline-3.30.17-jdk8.jar \
+              -o $L/jline-3.30.17-jdk8.jar; }; } \
   && rm -rf /tmp/zookeeper.tar.gz
 
 #Configure
