@@ -31,6 +31,9 @@ RUN --mount=type=secret,id=maven_artifactory_user,required=true \
   && { [ -f jackson-databind-2.22.3.jar ] || { echo "expected jackson-databind-2.22.3.jar in /opt/zookeeper/lib, found: $(ls /opt/zookeeper/lib | tr '\n' ' ')" >&2; exit 1; }; } \
   && rm -f jackson-databind-2.22.3.jar \
   && curl --fail --show-error --silent --location --retry 3 -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" https://artifactory.new-solutions.com/artifactory/germanedge-maven/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar -o jackson-databind-2.22.4.jar \
+  && { [ -f snappy-java-1.1.10.5.jar ] || { echo "expected snappy-java-1.1.10.5.jar in /opt/zookeeper/lib, found: $(ls /opt/zookeeper/lib | tr '\n' ' ')" >&2; exit 1; }; } \
+  && rm -f snappy-java-1.1.10.5.jar \
+  && curl --fail --show-error --silent --location --retry 3 -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" https://artifactory.new-solutions.com/artifactory/germanedge-maven/org/xerial/snappy/snappy-java/1.1.10.10/snappy-java-1.1.10.10.jar -o snappy-java-1.1.10.10.jar \
   && rm -rf /tmp/zookeeper.tar.gz
 
 #Configure
