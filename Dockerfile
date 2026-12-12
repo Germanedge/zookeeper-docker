@@ -52,6 +52,15 @@ RUN --mount=type=secret,id=maven_artifactory_user,required=true \
        "https://artifactory.new-solutions.com/artifactory/germanedge-maven/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar" \
        -o /opt/zookeeper/lib/jackson-databind-2.22.4.jar
 
+RUN --mount=type=secret,id=maven_artifactory_user,required=true \
+    --mount=type=secret,id=maven_artifactory_password,required=true \
+    { ls /opt/zookeeper/lib/snappy-java-*.jar >/dev/null 2>&1 || { echo "expected a snappy-java jar in /opt/zookeeper/lib, found: $(ls /opt/zookeeper/lib | grep -i snappy)" >&2; exit 1; }; } \
+  && rm -f /opt/zookeeper/lib/snappy-java-*.jar \
+  && curl --fail --show-error --silent --location --retry 3 \
+       -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" \
+       "https://artifactory.new-solutions.com/artifactory/germanedge-maven/org/xerial/snappy/snappy-java/1.1.10.10/snappy-java-1.1.10.10.jar" \
+       -o /opt/zookeeper/lib/snappy-java-1.1.10.10.jar
+
 COPY --chown=edgeone:root prometheus_zk.yml /opt/prometheus/
 
 ENV SERVER_JVMFLAGS='-javaagent:/opt/prometheus/jmx-exporter.jar=7071:/opt/prometheus/prometheus_zk.yml'
