@@ -59,6 +59,16 @@ RUN --mount=type=secret,id=maven_artifactory_user,required=true \
             curl --fail --show-error --silent --location --retry 3 \
               https://repo1.maven.org/maven2/org/jline/jline/3.30.17/jline-3.30.17-jdk8.jar \
               -o $L/jline-3.30.17-jdk8.jar; }; } \
+  && { [ -f $L/netty-handler-4.1.130.Final.jar ] || { echo "expected $L/netty-handler-4.1.130.Final.jar, found: $(ls $L | grep netty)" >&2; exit 1; }; } \
+  && rm $L/netty-handler-4.1.130.Final.jar \
+  && { curl --fail --show-error --silent --location --retry 3 \
+         -u "$(cat /run/secrets/maven_artifactory_user):$(cat /run/secrets/maven_artifactory_password)" \
+         https://artifactory.new-solutions.com/artifactory/germanedge-maven/io/netty/netty-handler/4.1.142.Final/netty-handler-4.1.142.Final.jar \
+         -o $L/netty-handler-4.1.142.Final.jar \
+       || { echo "Artifactory download of netty-handler-4.1.142.Final.jar failed, falling back to Maven Central" >&2; \
+            curl --fail --show-error --silent --location --retry 3 \
+              https://repo1.maven.org/maven2/io/netty/netty-handler/4.1.142.Final/netty-handler-4.1.142.Final.jar \
+              -o $L/netty-handler-4.1.142.Final.jar; }; } \
   && rm -rf /tmp/zookeeper.tar.gz
 
 #Configure
