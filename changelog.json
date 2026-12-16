@@ -1,6 +1,39 @@
 [
   {
     "service": "zookeeper",
+    "version": "4.34.0",
+    "iso_timestamp": "2026-12-16T11:22:00Z",
+    "commits": [
+      {
+        "sha": "87aa3f11ec461533c5fdb77c1bfcd0614199f9d2",
+        "iso_timestamp": "2026-12-16T11:12:48Z",
+        "summary": "Merge pull request #157 from Germanedge/autofix/af-53ea82963cb3"
+      },
+      {
+        "sha": "959903a59e6486fa10da117bffb532e7d6ce6178",
+        "iso_timestamp": "2026-12-12T02:09:45Z",
+        "summary": "security: jline 3.30.14 -> 3.30.17 (cs4)"
+      },
+      {
+        "sha": "0d16e11287fdbd3dc56c3ac0a62536377dcab18b",
+        "iso_timestamp": "2026-12-12T02:09:43Z",
+        "summary": "security: snappy-java 1.1.10.5 -> 1.1.10.10 (cs3)"
+      },
+      {
+        "sha": "22377a9bc661b33bf0a72ccc396ef08c7b7ce0bd",
+        "iso_timestamp": "2026-12-12T02:09:41Z",
+        "summary": "security: jackson-databind 2.22.3 -> 2.22.4 (cs2)"
+      },
+      {
+        "sha": "e5325883605dbaf17c9cec4bc98532a3dd24aae2",
+        "iso_timestamp": "2026-12-12T02:09:39Z",
+        "summary": "security: zookeeper 3.8.6 -> 3.8.8 (cs1)"
+      }
+    ],
+    "jira_issues": []
+  },
+  {
+    "service": "zookeeper",
     "version": "4.33.0",
     "iso_timestamp": "2026-12-01T16:23:00Z",
     "commits": [

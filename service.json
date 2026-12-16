@@ -19,7 +19,7 @@
   },
   "entrypoint": "entrypoint.sh",
   "dockerfile": "Dockerfile",
-  "version": "4.33.0",
+  "version": "4.34.0",
   "profiles": {
     "production": {
       "labels": [],
@@ -203,6 +203,6 @@
   ],
   "metadata": {
     "build_source": "zookeeper",
-    "build_source_version": "3.8.6"
+    "build_source_version": "3.8.8"
   }
 }

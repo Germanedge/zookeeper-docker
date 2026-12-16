@@ -15,7 +15,7 @@ metadata:
     orchestration: "true"
     ge_base_image: "ge-ubuntu-generic"
     build_source: "zookeeper"
-    build_source_version: "3.8.6"
+    build_source_version: "3.8.8"
 spec:
   selector:
     matchLabels:
@@ -34,13 +34,13 @@ spec:
         orchestration: "true"
         ge_base_image: "ge-ubuntu-generic"
         build_source: "zookeeper"
-        build_source_version: "3.8.6"
+        build_source_version: "3.8.8"
       annotations:
         prometheus.io/scrape: "true"
     spec:
       containers:
       - name: "zookeeper"
-        image: "germanedge-docker.artifactory.new-solutions.com/edge-one/zookeeper:4.33.0"
+        image: "germanedge-docker.artifactory.new-solutions.com/edge-one/zookeeper:4.34.0"
         command: []
         ports:
         - name: "port-0"
